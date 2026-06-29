@@ -1,0 +1,22 @@
+[ {
+  "full_name" : "Bob Smith",
+  "primary_email" : "bob@startup.io",
+  "phone" : "+442079460958",
+  "country" : null,
+  "skills" : null,
+  "overall_confidence" : 0.85
+}, {
+  "full_name" : "Jane Doe",
+  "primary_email" : "jane.doe@example.com",
+  "phone" : "+14155552671",
+  "country" : "US",
+  "skills" : [ "JavaScript", "Amazon Web Services", "Kubernetes", "React", "System Design", "Go", "Python", "TypeScript", "Distributed-systems", "Apache Kafka", "Java", "PostgreSQL" ],
+  "overall_confidence" : 0.773
+}, {
+  "full_name" : "Priya Nair",
+  "primary_email" : "priya.nair@mail.com",
+  "phone" : "+918041234567",
+  "country" : "IN",
+  "skills" : [ "Machine Learning", "Natural Language Processing", "Python", "SQL" ],
+  "overall_confidence" : 0.894
+} ]

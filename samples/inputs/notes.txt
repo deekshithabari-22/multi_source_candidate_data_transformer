@@ -1,0 +1,7 @@
+Jane Doe
+Spoke with the candidate on Tuesday. Around 9 years experience, very strong on
+backend and platform work. Currently at Acme Corp. Reachable at
+jane.doe@example.com or (415) 555-2671.
+Strong in: Java, Kafka, Postgres, system design, JavaScript.
+Open to staff-level roles. Notice period ~4 weeks.
+

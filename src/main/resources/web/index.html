@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Data Transformer</title>
+  <!-- React + Babel via CDN: zero build step, runs straight from the embedded server. -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root { --bg:#0f172a; --panel:#1e293b; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+           background: var(--bg); color:#e2e8f0; }
+    header { padding:18px 24px; border-bottom:1px solid var(--border); }
+    header h1 { margin:0; font-size:18px; }
+    header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+    .wrap { display:grid; grid-template-columns: 1fr 1fr; gap:16px; padding:16px 24px; }
+    .col { display:flex; flex-direction:column; gap:12px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .card h3 { margin:0 0 8px; font-size:13px; color:var(--accent); text-transform:uppercase; letter-spacing:.04em; }
+    .src-head { display:flex; gap:8px; align-items:center; margin-bottom:6px; }
+    .src-head input { flex:1; }
+    textarea { width:100%; background:#0b1220; color:#e2e8f0; border:1px solid var(--border);
+               border-radius:6px; padding:8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+               font-size:12px; resize:vertical; }
+    input, select { background:#0b1220; color:#e2e8f0; border:1px solid var(--border);
+                    border-radius:6px; padding:6px 8px; font-size:13px; }
+    button { background:var(--accent); color:#06283d; border:0; border-radius:6px; padding:8px 14px;
+             font-weight:600; cursor:pointer; font-size:13px; }
+    button.ghost { background:transparent; color:var(--accent); border:1px solid var(--border); }
+    .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    pre { background:#0b1220; border:1px solid var(--border); border-radius:8px; padding:12px;
+          overflow:auto; font-size:12px; max-height:70vh; }
+    .warn { color:#fbbf24; font-size:12px; }
+    .err { color:#f87171; font-size:13px; }
+    .pill { font-size:11px; color:var(--muted); }
+    label { font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Multi-Source Candidate Data Transformer</h1>
+    <p>Feed messy sources in, get one canonical profile out — with provenance &amp; confidence.</p>
+  </header>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const SAMPLES = [
+      { name: "recruiter.csv", content:
+`name,email,phone,current_company,title
+Jane Doe,jane.doe@example.com,(415) 555-2671,Acme Corp,Senior Backend Engineer
+Bob Smith,bob@startup.io,+44 20 7946 0958,Startup Ltd,Founder` },
+      { name: "ats.json", content:
+`{"candidates":[{"display_name":"Jane Doe","contact":{"email_address":"jane.doe@example.com","mobile":"415-555-2671"},"current_employer":"Acme Corp","job_title":"Staff Engineer","location":{"city":"San Francisco","state":"CA","country":"United States"},"competencies":["js","reactjs","aws","Kubernetes"],"work_history":[{"org":"Acme Corp","role":"Staff Engineer","from":"2021-03","to":"present"},{"org":"Globex","role":"Engineer","from":"March 2018","to":"Feb 2021"}]}]}` },
+      { name: "github.json", content:
+`{"login":"janedoe","name":"Jane Doe","bio":"Distributed systems & platform engineering","blog":"janedoe.dev","location":"San Francisco, USA","html_url":"https://github.com/janedoe","repos":[{"name":"raft-kv","language":"Go"},{"name":"web-ui","language":"TypeScript"},{"name":"ml-toys","language":"Python"}]}` },
+      { name: "notes.txt", content:
+`Jane Doe
+Spoke with candidate on Tuesday. 9 years experience.
+Reachable at jane.doe@example.com.
+Strong in: Java, Kafka, Postgres, system design.` },
+    ];
+
+    const SAMPLE_CONFIG = JSON.stringify({
+      fields: [
+        { path: "full_name", type: "string", required: true },
+        { path: "primary_email", from: "emails[0]", type: "string", required: true },
+        { path: "phone", from: "phones[0]", type: "string", normalize: "E164" },
+        { path: "country", from: "location.country", type: "string" },
+        { path: "skills", from: "skills[].name", type: "string[]", normalize: "canonical" }
+      ],
+      include_confidence: true,
+      include_provenance: false,
+      on_missing: "null"
+    }, null, 2);
+
+    function App() {
+      const [sources, setSources] = useState(SAMPLES.map(s => ({...s})));
+      const [useConfig, setUseConfig] = useState(false);
+      const [config, setConfig] = useState(SAMPLE_CONFIG);
+      const [region, setRegion] = useState("US");
+      const [result, setResult] = useState(null);
+      const [error, setError] = useState(null);
+      const [loading, setLoading] = useState(false);
+
+      function updateSource(i, key, val) {
+        const next = sources.slice();
+        next[i] = {...next[i], [key]: val};
+        setSources(next);
+      }
+      function addSource() { setSources([...sources, {name:"input.txt", content:""}]); }
+      function removeSource(i) { setSources(sources.filter((_, idx) => idx !== i)); }
+
+      async function run() {
+        setError(null); setLoading(true); setResult(null);
+        try {
+          const body = { inputs: sources, region };
+          if (useConfig) {
+            try { body.config = JSON.parse(config); }
+            catch (e) { throw new Error("Config is not valid JSON: " + e.message); }
+          }
+          const res = await fetch("/api/transform", {
+            method: "POST", headers: {"Content-Type":"application/json"},
+            body: JSON.stringify(body)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+          setResult(data);
+        } catch (e) {
+          setError(e.message);
+        } finally { setLoading(false); }
+      }
+
+      return (
+        <div className="wrap">
+          <div className="col">
+            <div className="card">
+              <h3>Sources <span className="pill">structured + unstructured</span></h3>
+              {sources.map((s, i) => (
+                <div key={i} style={{marginBottom:10}}>
+                  <div className="src-head">
+                    <input value={s.name} onChange={e => updateSource(i, "name", e.target.value)} />
+                    <button className="ghost" onClick={() => removeSource(i)}>remove</button>
+                  </div>
+                  <textarea rows={5} value={s.content}
+                            onChange={e => updateSource(i, "content", e.target.value)} />
+                </div>
+              ))}
+              <div className="row">
+                <button className="ghost" onClick={addSource}>+ add source</button>
+                <label>phone region</label>
+                <input style={{width:60}} value={region} onChange={e => setRegion(e.target.value)} />
+              </div>
+            </div>
+
+            <div className="card">
+              <h3>
+                <label style={{color:"var(--accent)"}}>
+                  <input type="checkbox" checked={useConfig}
+                         onChange={e => setUseConfig(e.target.checked)} /> custom output config
+                </label>
+              </h3>
+              {useConfig && (
+                <textarea rows={12} value={config} onChange={e => setConfig(e.target.value)} />
+              )}
+              <div className="row" style={{marginTop:10}}>
+                <button onClick={run} disabled={loading}>
+                  {loading ? "Transforming…" : "Transform"}
+                </button>
+                {error && <span className="err">⚠ {error}</span>}
+              </div>
+            </div>
+          </div>
+
+          <div className="col">
+            <div className="card">
+              <h3>Output {useConfig ? "(custom config)" : "(default schema)"}</h3>
+              {result && result.warnings && result.warnings.length > 0 && (
+                <div className="warn">
+                  warnings: {result.warnings.map((w, i) => (
+                    <div key={i}>• [{w.source}] {w.message}</div>
+                  ))}
+                </div>
+              )}
+              <pre>{result ? JSON.stringify(result.profiles, null, 2)
+                            : "Click Transform to see the canonical profile(s)."}</pre>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
+

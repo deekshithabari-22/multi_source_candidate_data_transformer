@@ -1,0 +1,29 @@
+{
+  "candidates": [
+    {
+      "display_name": "Jane Doe",
+      "contact": { "email_address": "jane.doe@example.com", "mobile": "415-555-2671" },
+      "current_employer": "Acme Corp",
+      "job_title": "Staff Engineer",
+      "location": { "city": "San Francisco", "state": "CA", "country": "United States" },
+      "competencies": ["js", "reactjs", "aws", "Kubernetes", "system design"],
+      "work_history": [
+        { "org": "Acme Corp", "role": "Staff Engineer", "from": "2021-03", "to": "present", "notes": "Platform team" },
+        { "org": "Globex", "role": "Software Engineer", "from": "March 2018", "to": "Feb 2021" }
+      ],
+      "schooling": [
+        { "school": "UC Berkeley", "qualification": "BS", "major": "Computer Science", "year": "2017" }
+      ]
+    },
+    {
+      "display_name": "Priya Nair",
+      "contact": { "email_address": "priya.nair@mail.com", "mobile": "+91 80 4123 4567" },
+      "current_employer": "InfoEdge",
+      "job_title": "Senior Data Scientist",
+      "location": "Bengaluru, Karnataka, India",
+      "competencies": ["python", "ml", "nlp", "sql"],
+      "years_experience": 7
+    }
+  ]
+}
+

@@ -1,0 +1,188 @@
+[ {
+  "id" : "cand_3f4a703fe841",
+  "name" : "Bob Smith",
+  "contact" : {
+    "email" : "bob@startup.io",
+    "phone" : "+442079460958"
+  },
+  "title" : "Founder at Startup Ltd",
+  "overall_confidence" : 0.85,
+  "provenance" : [ {
+    "field" : "emails[0]",
+    "source" : "recruiter_csv",
+    "method" : "union"
+  }, {
+    "field" : "full_name",
+    "source" : "recruiter_csv",
+    "method" : "single_source"
+  }, {
+    "field" : "headline",
+    "source" : "recruiter_csv",
+    "method" : "single_source"
+  }, {
+    "field" : "phones[0]",
+    "source" : "recruiter_csv",
+    "method" : "union"
+  } ]
+}, {
+  "id" : "cand_7f31efbc88e2",
+  "name" : "Jane Doe",
+  "contact" : {
+    "email" : "jane.doe@example.com",
+    "phone" : "+14155552671"
+  },
+  "title" : "Staff Engineer at Acme Corp",
+  "years" : 9.0,
+  "github" : "https://github.com/janedoe",
+  "skills" : [ "JavaScript", "Amazon Web Services", "Kubernetes", "React", "System Design", "Go", "Python", "TypeScript", "Distributed-systems", "Apache Kafka", "Java", "PostgreSQL" ],
+  "overall_confidence" : 0.773,
+  "provenance" : [ {
+    "field" : "emails[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "full_name",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "headline",
+    "source" : "ats_json",
+    "method" : "highest_reliability"
+  }, {
+    "field" : "links.github",
+    "source" : "github",
+    "method" : "single_source"
+  }, {
+    "field" : "links.portfolio",
+    "source" : "github",
+    "method" : "single_source"
+  }, {
+    "field" : "location.city",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "location.country",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "location.region",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "phones[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "skills[0].name",
+    "source" : "ats_json+recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[10].name",
+    "source" : "recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[11].name",
+    "source" : "recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[1].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[2].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[3].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[4].name",
+    "source" : "ats_json+recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[5].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[6].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[7].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[8].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[9].name",
+    "source" : "recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "years_experience",
+    "source" : "recruiter_notes",
+    "method" : "explicit"
+  } ]
+}, {
+  "id" : "cand_1f7641dcc88d",
+  "name" : "Priya Nair",
+  "contact" : {
+    "email" : "priya.nair@mail.com",
+    "phone" : "+918041234567"
+  },
+  "title" : "Senior Data Scientist at InfoEdge",
+  "years" : 7.0,
+  "skills" : [ "Machine Learning", "Natural Language Processing", "Python", "SQL" ],
+  "overall_confidence" : 0.894,
+  "provenance" : [ {
+    "field" : "emails[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "full_name",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "headline",
+    "source" : "ats_json",
+    "method" : "highest_reliability"
+  }, {
+    "field" : "location.city",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "location.country",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "location.region",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "phones[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "skills[0].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[1].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[2].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[3].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "years_experience",
+    "source" : "ats_json",
+    "method" : "explicit"
+  } ]
+} ]

@@ -1,0 +1,17 @@
+{
+  "login": "janedoe",
+  "name": "Jane Doe",
+  "bio": "Distributed systems & developer platforms. Coffee-driven.",
+  "blog": "janedoe.dev",
+  "company": "@AcmeCorp",
+  "location": "San Francisco, USA",
+  "html_url": "https://github.com/janedoe",
+  "public_repos": 42,
+  "repos": [
+    { "name": "raft-kv", "language": "Go", "topics": ["distributed-systems"] },
+    { "name": "web-ui", "language": "TypeScript" },
+    { "name": "ml-toys", "language": "Python" },
+    { "name": "infra", "language": "Go" }
+  ]
+}
+

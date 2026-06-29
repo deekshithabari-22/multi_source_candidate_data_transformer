@@ -1,0 +1,6 @@
+name,email,phone,current_company,title
+Jane Doe,jane.doe@example.com,(415) 555-2671,Acme Corp,Senior Backend Engineer
+Bob Smith,bob@startup.io,+44 20 7946 0958,Startup Ltd,Founder
+Priya Nair,priya.nair@mail.com,+91 80 4123 4567,InfoEdge,Data Scientist
+,broken-row-no-name,,,
+

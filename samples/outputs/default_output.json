@@ -1,0 +1,313 @@
+[ {
+  "candidate_id" : "cand_3f4a703fe841",
+  "full_name" : "Bob Smith",
+  "emails" : [ "bob@startup.io" ],
+  "phones" : [ "+442079460958" ],
+  "location" : {
+    "city" : null,
+    "region" : null,
+    "country" : null
+  },
+  "links" : {
+    "linkedin" : null,
+    "github" : null,
+    "portfolio" : null,
+    "other" : null
+  },
+  "headline" : "Founder at Startup Ltd",
+  "years_experience" : null,
+  "skills" : [ ],
+  "experience" : [ {
+    "company" : "Startup Ltd",
+    "title" : "Founder"
+  } ],
+  "education" : [ ],
+  "provenance" : [ {
+    "field" : "emails[0]",
+    "source" : "recruiter_csv",
+    "method" : "union"
+  }, {
+    "field" : "full_name",
+    "source" : "recruiter_csv",
+    "method" : "single_source"
+  }, {
+    "field" : "headline",
+    "source" : "recruiter_csv",
+    "method" : "single_source"
+  }, {
+    "field" : "phones[0]",
+    "source" : "recruiter_csv",
+    "method" : "union"
+  } ],
+  "overall_confidence" : 0.85
+}, {
+  "candidate_id" : "cand_7f31efbc88e2",
+  "full_name" : "Jane Doe",
+  "emails" : [ "jane.doe@example.com" ],
+  "phones" : [ "+14155552671" ],
+  "location" : {
+    "city" : "San Francisco",
+    "region" : "CA",
+    "country" : "US"
+  },
+  "links" : {
+    "linkedin" : null,
+    "github" : "https://github.com/janedoe",
+    "portfolio" : "https://janedoe.dev",
+    "other" : null
+  },
+  "headline" : "Staff Engineer at Acme Corp",
+  "years_experience" : 9.0,
+  "skills" : [ {
+    "name" : "JavaScript",
+    "confidence" : 0.95,
+    "sources" : [ "ats_json", "recruiter_notes" ]
+  }, {
+    "name" : "Amazon Web Services",
+    "confidence" : 0.9,
+    "sources" : [ "ats_json" ]
+  }, {
+    "name" : "Kubernetes",
+    "confidence" : 0.9,
+    "sources" : [ "ats_json" ]
+  }, {
+    "name" : "React",
+    "confidence" : 0.9,
+    "sources" : [ "ats_json" ]
+  }, {
+    "name" : "System Design",
+    "confidence" : 0.808,
+    "sources" : [ "ats_json", "recruiter_notes" ]
+  }, {
+    "name" : "Go",
+    "confidence" : 0.8,
+    "sources" : [ "github" ]
+  }, {
+    "name" : "Python",
+    "confidence" : 0.8,
+    "sources" : [ "github" ]
+  }, {
+    "name" : "TypeScript",
+    "confidence" : 0.8,
+    "sources" : [ "github" ]
+  }, {
+    "name" : "Distributed-systems",
+    "confidence" : 0.68,
+    "sources" : [ "github" ]
+  }, {
+    "name" : "Apache Kafka",
+    "confidence" : 0.5,
+    "sources" : [ "recruiter_notes" ]
+  }, {
+    "name" : "Java",
+    "confidence" : 0.5,
+    "sources" : [ "recruiter_notes" ]
+  }, {
+    "name" : "PostgreSQL",
+    "confidence" : 0.5,
+    "sources" : [ "recruiter_notes" ]
+  } ],
+  "experience" : [ {
+    "company" : "Acme Corp",
+    "title" : "Staff Engineer",
+    "start" : "2021-03",
+    "summary" : "Platform team"
+  }, {
+    "company" : "Globex",
+    "title" : "Software Engineer",
+    "start" : "2018-03",
+    "end" : "2021-02"
+  }, {
+    "company" : "Acme Corp",
+    "title" : "Senior Backend Engineer"
+  } ],
+  "education" : [ {
+    "institution" : "UC Berkeley",
+    "degree" : "BS",
+    "field" : "Computer Science",
+    "endYear" : 2017
+  } ],
+  "provenance" : [ {
+    "field" : "emails[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "full_name",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "headline",
+    "source" : "ats_json",
+    "method" : "highest_reliability"
+  }, {
+    "field" : "links.github",
+    "source" : "github",
+    "method" : "single_source"
+  }, {
+    "field" : "links.portfolio",
+    "source" : "github",
+    "method" : "single_source"
+  }, {
+    "field" : "location.city",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "location.country",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "location.region",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "phones[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "skills[0].name",
+    "source" : "ats_json+recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[10].name",
+    "source" : "recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[11].name",
+    "source" : "recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[1].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[2].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[3].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[4].name",
+    "source" : "ats_json+recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[5].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[6].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[7].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[8].name",
+    "source" : "github",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[9].name",
+    "source" : "recruiter_notes",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "years_experience",
+    "source" : "recruiter_notes",
+    "method" : "explicit"
+  } ],
+  "overall_confidence" : 0.773
+}, {
+  "candidate_id" : "cand_1f7641dcc88d",
+  "full_name" : "Priya Nair",
+  "emails" : [ "priya.nair@mail.com" ],
+  "phones" : [ "+918041234567" ],
+  "location" : {
+    "city" : "Bengaluru",
+    "region" : "Karnataka",
+    "country" : "IN"
+  },
+  "links" : {
+    "linkedin" : null,
+    "github" : null,
+    "portfolio" : null,
+    "other" : null
+  },
+  "headline" : "Senior Data Scientist at InfoEdge",
+  "years_experience" : 7.0,
+  "skills" : [ {
+    "name" : "Machine Learning",
+    "confidence" : 0.9,
+    "sources" : [ "ats_json" ]
+  }, {
+    "name" : "Natural Language Processing",
+    "confidence" : 0.9,
+    "sources" : [ "ats_json" ]
+  }, {
+    "name" : "Python",
+    "confidence" : 0.9,
+    "sources" : [ "ats_json" ]
+  }, {
+    "name" : "SQL",
+    "confidence" : 0.9,
+    "sources" : [ "ats_json" ]
+  } ],
+  "experience" : [ {
+    "company" : "InfoEdge",
+    "title" : "Senior Data Scientist"
+  }, {
+    "company" : "InfoEdge",
+    "title" : "Data Scientist"
+  } ],
+  "education" : [ ],
+  "provenance" : [ {
+    "field" : "emails[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "full_name",
+    "source" : "ats_json",
+    "method" : "agreement"
+  }, {
+    "field" : "headline",
+    "source" : "ats_json",
+    "method" : "highest_reliability"
+  }, {
+    "field" : "location.city",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "location.country",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "location.region",
+    "source" : "ats_json",
+    "method" : "single_source"
+  }, {
+    "field" : "phones[0]",
+    "source" : "ats_json",
+    "method" : "union"
+  }, {
+    "field" : "skills[0].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[1].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[2].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "skills[3].name",
+    "source" : "ats_json",
+    "method" : "canonicalized_union"
+  }, {
+    "field" : "years_experience",
+    "source" : "ats_json",
+    "method" : "explicit"
+  } ],
+  "overall_confidence" : 0.894
+} ]

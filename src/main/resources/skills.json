@@ -1,0 +1,26 @@
+{
+  "JavaScript":      ["js", "java script", "ecmascript", "node.js", "nodejs", "node"],
+  "TypeScript":      ["ts"],
+  "React":           ["reactjs", "react.js", "react js"],
+  "Java":            ["core java", "java se", "java8", "java 8", "java11"],
+  "Python":          ["py", "python3", "python 3"],
+  "Go":              ["golang"],
+  "C++":             ["cpp", "c plus plus", "cplusplus"],
+  "C#":              ["c sharp", "csharp", "dotnet", ".net"],
+  "SQL":             ["mysql", "tsql", "pl/sql", "structured query language"],
+  "PostgreSQL":      ["postgres", "postgresql db", "psql"],
+  "Kubernetes":      ["k8s", "kube"],
+  "Docker":          ["dockerized", "containers"],
+  "Amazon Web Services": ["aws", "amazon aws"],
+  "Google Cloud Platform": ["gcp", "google cloud"],
+  "Machine Learning": ["ml"],
+  "Natural Language Processing": ["nlp"],
+  "Spring Boot":     ["springboot", "spring-boot"],
+  "Spring":          ["spring framework"],
+  "REST":            ["rest api", "restful", "rest apis"],
+  "GraphQL":         ["graph ql"],
+  "Apache Kafka":    ["kafka"]
+}
+
+
+
