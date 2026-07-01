@@ -5,10 +5,6 @@ profile per candidate** — with normalized formats, **provenance** (where each 
 **confidence** (how much we trust it). Guiding principle: **wrong-but-confident is worse than
 honestly-empty**, so unknown values become `null` — never invented.
 
-> Stage 1 design one-pager: [`docs/DESIGN.md`](docs/DESIGN.md) (Markdown) and
-> [`docs/design_onepager.html`](docs/design_onepager.html) → rendered to
-> [`docs/YourFullName_YourEmail_Eightfold.pdf`](docs/YourFullName_YourEmail_Eightfold.pdf)
-> *(rename to `<YourFullName>_<YourEmail>_Eightfold.pdf` before submitting).*
 
 ---
 
